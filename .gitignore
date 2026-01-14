@@ -1,0 +1,31 @@
+# GitHub ARC Deployment - Git Ignore File
+
+# Sensitive files - DO NOT COMMIT
+*.pem
+*.key
+*-private-key*
+github-app-private-key.pem
+
+# Secrets and credentials
+*secret*.yaml
+*secret*.yml
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp

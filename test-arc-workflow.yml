@@ -1,0 +1,80 @@
+# Test workflow for GitHub ARC on OpenShift
+# Place this file in: .github/workflows/test-arc.yml in your neurodesk repository
+
+name: Test ARC on OpenShift
+
+on:
+  workflow_dispatch:  # Manual trigger
+  push:
+    branches: [main, master]
+
+jobs:
+  test-runner:
+    # Use the runner installation name from deployment
+    runs-on: github-arc-runners
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Display runner information
+        run: |
+          echo "🎉 Running on GitHub ARC runner in OpenShift!"
+          echo "=================================="
+          echo "Runner name: $RUNNER_NAME"
+          echo "Runner OS: $RUNNER_OS"
+          echo "Runner architecture: $RUNNER_ARCH"
+          echo "Workspace: $GITHUB_WORKSPACE"
+          echo "=================================="
+          
+      - name: Check security context
+        run: |
+          echo "Security Context Information:"
+          echo "=================================="
+          echo "Current user: $(whoami)"
+          echo "User ID: $(id -u)"
+          echo "Group ID: $(id -g)"
+          echo "Groups: $(groups)"
+          echo "=================================="
+          
+      - name: System information
+        run: |
+          echo "System Information:"
+          echo "=================================="
+          uname -a
+          echo ""
+          echo "CPU Info:"
+          cat /proc/cpuinfo | grep "model name" | head -1
+          echo ""
+          echo "Memory Info:"
+          free -h
+          echo "=================================="
+          
+      - name: Test basic commands
+        run: |
+          echo "Testing basic commands:"
+          echo "=================================="
+          pwd
+          ls -la
+          echo ""
+          echo "Environment variables:"
+          env | sort | grep -E "GITHUB_|RUNNER_"
+          echo "=================================="
+          
+      - name: Test file operations
+        run: |
+          echo "Testing file operations:"
+          echo "=================================="
+          echo "Creating test file..."
+          echo "Hello from OpenShift ARC runner!" > test-file.txt
+          cat test-file.txt
+          echo ""
+          echo "File created successfully!"
+          echo "=================================="
+          
+      - name: Success message
+        run: |
+          echo "✅ All tests passed!"
+          echo "GitHub ARC is successfully running on OpenShift"
+          echo "Namespace: ibm-github-arc-runners"
+          echo "Security: uid=1001, gid=123"
